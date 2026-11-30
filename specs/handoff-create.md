@@ -2,7 +2,7 @@
 
 ## Status
 
-approved
+Status: approved
 
 ## Intent
 
@@ -42,3 +42,5 @@ None.
 ## Amendments
 
 2026-11-19 — Initial approved contract for the hackathon sprint.
+
+<!-- refined by cedar-dev1: AC wording reviewed -->
