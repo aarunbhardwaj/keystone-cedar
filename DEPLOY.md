@@ -36,3 +36,7 @@ Stop the uvicorn process. To drop stored notes, delete `data/handoffs.db` and st
 - AC-HANDOFF-LIST-1 — default recent list
 - AC-HANDOFF-LIST-2 — severity filter
 - AC-HANDOFF-EXPORT-1 — briefing for a valid window
+
+## Deploy note: create
+
+Run scripts/run.sh; no migrations. Verified by CI pytest.
