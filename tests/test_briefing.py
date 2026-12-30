@@ -22,3 +22,16 @@ class BriefingTests(unittest.TestCase):
     def test_invalid_window(self):
         for start, end in ((END, START), ("bad", END), ("2026-01-01T00:00:00", END)):
             self.assertEqual(briefing(start, end, []), (400, "Invalid time window"))
+
+    def test_window_boundaries(self):
+        entries = [
+            {"timestamp": "2025-12-31T23:59:59Z", "text": "Before"},
+            {"timestamp": START, "text": "Start"},
+            {"timestamp": END, "text": "End"},
+            {"timestamp": "2026-01-02T00:00:01Z", "text": "After"},
+        ]
+        status, body = briefing(START, END, entries)
+        self.assertEqual(status, 200)
+        self.assertEqual(body, "# Handoff Briefing\n## Entries\n"
+                         "- " + START + ": Start\n- " + END + ": End\n")
+        self.assertEqual(briefing(START, END, entries[:1])[0], 200)
