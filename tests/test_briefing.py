@@ -35,3 +35,11 @@ class BriefingTests(unittest.TestCase):
         self.assertEqual(body, "# Handoff Briefing\n## Entries\n"
                          "- " + START + ": Start\n- " + END + ": End\n")
         self.assertEqual(briefing(START, END, entries[:1])[0], 200)
+
+    def test_chronological_order(self):
+        entries = [
+            {"timestamp": "2026-01-01T12:00:00Z", "text": "Later"},
+            {"timestamp": "2026-01-01T09:00:00Z", "text": "Earlier"},
+        ]
+        body = briefing(START, END, entries)[1]
+        self.assertLess(body.index("Earlier"), body.index("Later"))
