@@ -17,6 +17,7 @@ def briefing(start, end, entries):
     if first > last:
         return 400, "Invalid time window"
     selected = list(entries)
+    selected = [e for e in selected if first <= _parse(e["timestamp"]) <= last]
     lines = ["# Handoff Briefing", "## Entries"]
     if selected:
         lines.extend("- %s: %s" % (entry["timestamp"], entry["text"]) for entry in selected)
